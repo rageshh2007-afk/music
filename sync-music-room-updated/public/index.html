@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync Music Room</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header><div><div class="eyebrow">LISTEN TOGETHER</div><h1>Sync Music Room</h1></div><div id="connection" class="pill">Not connected</div></header>
+    <section id="entry" class="entry card">
+      <h2>Join the room</h2><label>Your name<input id="name" maxlength="24" placeholder="Enter your name"></label>
+      <div class="entry-actions"><button id="createBtn">Create room</button><div class="join"><input id="roomCode" maxlength="8" placeholder="ROOM CODE"><button id="joinBtn" class="secondary">Join room</button></div></div>
+      <p class="hint">The person who creates the room is its original host.</p>
+    </section>
+    <section id="room" hidden>
+      <div class="roombar card"><div><span class="eyebrow">ROOM CODE</span><strong id="roomLabel">------</strong></div><div><span id="roleLabel" class="pill">Receiver</span><span id="hostStatus" class="hint">Waiting for host</span></div></div>
+      <div class="layout">
+        <section class="maincol">
+          <div class="player card">
+            <div class="eyebrow">NOW PLAYING</div><h2 id="trackTitle">No song selected</h2><p id="trackSubtitle" class="hint">The original host controls the shared player.</p>
+            <audio id="audio" preload="auto"></audio><div id="youtube" class="youtube" hidden></div>
+            <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+            <div class="controls"><button id="enableAudioBtn" class="outline">Enable Audio</button><button id="playBtn" disabled>▶ Play</button><button id="pauseBtn" class="secondary" disabled>Ⅱ Pause</button><button id="stopBtn" class="secondary" disabled>■ Stop</button><button id="alignBtn" class="outline" disabled>↻ Align with Host</button></div>
+            <p id="localHint" class="hint">Receivers: click Enable Audio once so your browser allows synchronized playback. Your seeking stays local.</p>
+          </div>
+          <div id="hostTools" class="card" hidden>
+            <h3>Host controls · Original host only</h3>
+            <div class="two"><label>Song title<input id="songTitle" placeholder="Song name"></label><label>Source<select id="songType"><option value="audio">Audio URL</option><option value="youtube">YouTube</option></select></label></div>
+            <label>Audio / YouTube URL<input id="songUrl" placeholder="https://..."></label><button id="loadSong">Load song for everyone</button>
+            <p class="hint">Use a direct audio file URL for audio (MP3, WAV, OGG) or a YouTube video link.</p>
+          </div>
+        </section>
+        <aside class="sidecol">
+          <section class="card"><h3>Room chat</h3><div id="messages" class="messages"></div><form id="chatForm" class="send"><input id="chatInput" placeholder="Message the room..." maxlength="500"><button>Send</button></form></section>
+          <section class="card"><h3>Song request center</h3><div id="requestList" class="requests"><p class="hint">No pending requests.</p></div><form id="requestForm"><label>Song name<input id="requestTitle" placeholder="Song title" required></label><label>Song link<input id="requestUrl" placeholder="YouTube or audio URL" required></label><button class="secondary">Send request</button></form><p class="hint">Only the original host can approve song requests and load songs.</p></section>
+        </aside>
+      </div>
+    </section>
+    <div id="toast" role="status"></div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="https://www.youtube.com/iframe_api"></script><script src="app.js"></script>
+</body></html>
